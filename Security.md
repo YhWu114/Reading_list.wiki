@@ -1,5 +1,5 @@
 # EmoRAG: Evaluating RAG Robustness to Symbolic Perturbations
-##汇报人：巫宜杭
+## 汇报人：巫宜杭
 
 > **论文来源**：KDD 2026 (32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining)  
 > **论文地址**：[arXiv:2512.01335](https://arxiv.org/abs/2512.01335) | [ACM DL](https://dl.acm.org/doi/10.1145/3770854.3780238)  
