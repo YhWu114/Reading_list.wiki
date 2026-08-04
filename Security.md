@@ -267,7 +267,7 @@ EmoRAG = 稀有词元建模缺陷 + Transformer 位置偏移 + 高维扰动放�
 4. **攻击门槛极低、影响面极广**：任何使用公开知识库的 RAG 系统都可能受影响，这是一个系统性的安全风险
 5. **防御的猫鼠游戏**：论文用 BERT 检测表情符号，但攻击者可以换用其他稀有符号或变形表情符号来绕过——这本质上是不对称的攻防博弈
 
-# 论文： ACM CCS 2025
+# 论文：SecAlign: Defending Against Prompt Injection with Preference Optimization ACM CCS 2025
 
 ### 日期： 2026-8-3
 
