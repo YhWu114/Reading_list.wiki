@@ -457,9 +457,7 @@ BHGap 的关键并不是简单增加一个新的音视频 Transformer，而是�
 4. 通用大模型不适合直接用作心理工具：通用安全对齐无法适配不同心理群体的差异化诉求，需要条件感知、分场景定制安全过滤与交互模式。
 5. 落地参考价值：面向心理健康的AI产品，需要区分使用人群风险等级；神经多样性场景可侧重工具性功能；精神病性谱系等高风险场景必须强化安全拦截，不能作为替代专业诊疗手段。
 
-<html><head></head><body><h1><span>Behavioral Homophily in Social Media via Inverse Reinforcement Learning: A Reddit Case Study</span></h1><p><strong><span>论文阅读汇报</span></strong></p># Behavioral Homophily in Social Media via Inverse Reinforcement Learning: A Reddit Case Study
-
-**论文阅读汇报**
+<html><head></head><body><h1><span>Behavioral Homophily in Social Media via Inverse Reinforcement Learning: A Reddit Case Study</span></h1><p><strong><span>论文阅读汇报</span></strong></p>
 
 **汇报日期：2026-11-09**
 
