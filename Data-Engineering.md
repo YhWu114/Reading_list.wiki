@@ -473,3 +473,201 @@ R | Reward Function | 能够解释用户行为的潜在奖励
 γ | Discount Factor | 未来奖励折扣因子
 
 <h3><span>8.2 Policy Descriptiveness Validation（Appendix C.2）</span></h3><p><span>研究问题：IRL 学习到的 Policy 是否真的能够解释用户的真实行为？</span></p><p><span>作者设计了一个随机策略对照实验：</span></p><ol start="1"><li><p><span>为每个用户使用 IRL 学习真实 Policy。</span></p></li><li><p><span>随机生成 1000 个 Policy。</span></p></li><li><p><span>将用户实际历史轨迹分别输入这些 Policy。</span></p></li><li><p><span>计算每个 Policy 对真实行为轨迹的 Log-Likelihood。</span></p></li><li><p><span>根据 Log-Likelihood 对所有 Policy 排名。</span></p></li></ol><p><span>结果：</span></p><p><span>660 / 662 名用户的真实 IRL Policy 在 1000 个随机 Policy 中排名第一，其余两名用户分别排名第二和第三。</span></p><p><span>说明 IRL 学到的 Policy 能够较好地描述用户的历史行为。</span></p><p><span>但该实验验证的是行为轨迹的描述能力，而不是未来行为预测能力或真实心理动机的准确性。</span></p><h3><span>8.3 Subreddit Clustering with SWKL（Appendix C.3）</span></h3><p><span>作者进一步使用 SWKL 对不同 Subreddit 进行层次聚类。</span></p><p><span>发现：</span></p><ul><li><p><span>政治和新闻社区在行为策略上存在联系。</span></p></li><li><p><span>r/soccer 与 r/leagueoflegends 表现出相似的互动策略。</span></p></li><li><p><span>r/NoFap 与 r/memes 等社区也形成了相对独立的行为聚类。</span></p></li></ul><p><span>该实验从社区聚类角度进一步支持 SWKL 对跨社区行为相似性的分析价值。</span></p><h2><span>九、论文局限与不足</span></h2><h3><span>9.1 State 和 Action 设计比较粗粒度</span></h3><p><span>模型只考虑：</span></p><ul><li><p><span>用户是否首次参与讨论。</span></p></li><li><p><span>是否回复原帖。</span></p></li><li><p><span>是否回复其他评论。</span></p></li><li><p><span>回复立场是赞同、中立还是反对。</span></p></li><li><p><span>是否等待后续回复。</span></p></li></ul><p><span>但没有考虑评论语义、情绪、回复长度、用户关系和讨论目标等因素。</span></p><p><span>因此，模型主要描述用户的互动结构与立场行为，无法完整刻画复杂的社交行为。</span></p><h3><span>9.2 IRL 推断的 Reward 不等于真实心理动机</span></h3><p><span>IRL 通过观察行为反推潜在 Reward，但同一种行为可能有不同原因。</span></p><p><span>例如用户频繁反对他人，可能是观点确实不同，也可能是习惯性辩论或希望获得关注。</span></p><p><span>论文没有通过心理学实验验证这些潜在动机。</span></p><h3><span>9.3 用户被建模为独立 Agent</span></h3><p><span>作者分别为每个用户学习独立 Policy，没有显式建模用户之间的联合策略与长期相互影响。</span></p><p><span>但实际社交互动中，一个用户的行为可能改变其他用户的行为。</span></p><p><span>因此该模型对群体互动动力学的刻画仍然有限。</span></p><h3><span>9.4 数据代表性有限</span></h3><p><span>虽然原始数据规模较大，但最终只分析 662 名用户和 15 个 Subreddit。</span></p><p><span>结果不能直接推广到整个 Reddit 或其他社交平台。</span></p><h3><span>9.5 数据依赖与模型收敛问题</span></h3><p><span>IRL 对 State 和 Action 空间的大小较为敏感，需要充足的历史互动数据。</span></p><p><span>如果平台无法提供完整的层次化讨论关系，或者用户数据过于稀疏，模型可能无法收敛到有意义的 Policy。</span></p><h3><span>9.6 缺少更强的预测性验证</span></h3><p><span>Appendix C.2 主要通过历史行为 Log-Likelihood 验证 Policy 的描述能力。</span></p><p><span>并没有系统证明学习到的 Policy 能够准确预测用户未来的行为，也没有通过外部用户调查验证 Persona 的真实性。</span></p><h2><span>十、论文贡献与创新性评价</span></h2><p><strong><span>贡献一：面向 Reddit 层次化讨论结构的 MDP 建模。</span></strong></p><p><span>设计 12 个 State 和 6 个 Action，将用户历史互动转换为 State-Action Trajectory，为后续 IRL 学习提供统一表示。</span></p><p><span>创新主要体现在社交媒体场景下的状态与动作设计，而不是 MDP 理论本身。</span></p><p><strong><span>贡献二：基于 Policy 的 Behavioral Homophily 度量。</span></strong></p><p><span>提出 SWKL，使用对称 KL Divergence 和 State Visitation Frequency 比较用户 Policy。</span></p><p><span>创新在于针对用户行为策略比较设计的加权距离度量，而不是重新发明 KL Divergence。</span></p><p><strong><span>贡献三：跨社区行为同质性的实证发现。</span></strong></p><p><span>通过 Reddit 实验发现：</span></p><ul><li><p><span>五种用户行为 Persona。</span></p></li><li><p><span>主题相似与行为相似不一定一致。</span></p></li><li><p><span>不同主题社区可以存在相似的互动策略。</span></p></li><li><p><span>不同用户 Persona 的时间稳定性存在差异。</span></p></li></ul><p><span>整体而言，这是一篇问题驱动的行为建模与实证分析工作，研究价值主要在于将 IRL 引入社交媒体行为同质性研究，并提出一套可以比较不同用户互动策略的分析框架。</span></p><h2><span>十一、对我们的研究启示 / Takeaways</span></h2><h3><span>11.1 从内容相似性转向互动策略建模</span></h3><p><span>传统 OSN 研究往往通过文本内容、主题向量或用户属性分析用户相似性。</span></p><p><span>本文说明，用户在如何参与讨论方面也具有可学习、可比较的行为模式。</span></p><p><span>这一思路可以扩展到群聊互动、社区参与和 AI Agent 行为研究。</span></p><h3><span>11.2 从独立用户行为扩展到群体互动</span></h3><p><span>本文将每个用户视为独立 Agent，忽略了多用户之间的联合决策。</span></p><p><span>对于群聊研究，可以进一步考虑：</span></p><ul><li><p><span>多用户互动策略。</span></p></li><li><p><span>群聊中的角色分工。</span></p></li><li><p><span>Bot 介入前后的互动结构变化。</span></p></li><li><p><span>人类与 AI Agent 之间的行为相似性。</span></p></li><li><p><span>Bot 对群体互动模式的影响。</span></p></li></ul><h3><span>11.3 从 Human-Human 扩展到 Human-Agent Homophily</span></h3><p><span>随着第三方 AI Bot 进入 Discord、QQ、飞书等群聊平台，可以研究：</span></p><ul><li><p><span>不同 Bot 是否具有稳定的互动策略？</span></p></li><li><p><span>AI Bot 是否模仿人类用户的行为模式？</span></p></li><li><p><span>用户是否更愿意与互动风格相似的 Bot 交流？</span></p></li><li><p><span>Bot 是否改变群体内部的行为同质性？</span></p></li></ul><h3><span>11.4 方法层面的借鉴</span></h3><p><span>值得借鉴的不是简单复制 12×6 的 MDP，而是以下思路：</span></p><ol start="1"><li><p><span>将复杂互动过程转化为状态和行动序列。</span></p></li><li><p><span>使用 IRL 或其他序列建模方法学习用户行为策略。</span></p></li><li><p><span>将用户行为表示转化为可比较的向量或策略分布。</span></p></li><li><p><span>设计考虑状态重要性和访问频率的距离度量。</span></p></li><li><p><span>利用跨社区比较和时间分析验证行为模式。</span></p></li></ol><h2><span>十二、总结</span></h2><p><span>本文的核心逻辑可以概括为：</span></p><p><strong><span>Reddit User Interaction → MDP → Maximum Entropy Deep IRL → User Policy → SWKL → Behavioral Homophily</span></strong></p><p><span>作者并没有提出全新的强化学习算法，而是设计了一套适用于 Reddit 层次化讨论结构的行为建模方案，并通过 SWKL 将用户的互动策略转化为可比较的行为距离。</span></p><p><span>最值得记住的研究发现是：</span></p><p><strong><span>用户的相似性不仅存在于讨论内容和兴趣层面，也存在于互动策略层面。即使两个社区讨论完全不同的话题，其用户仍然可能表现出相似的互动行为。</span></strong></p><p><span>这为社交网络中的用户行为分析提供了一个不同于传统文本相似性和关系网络分析的研究视角。</span></p></body></html>
+
+
+# Unmasking the Web of Deceit: Uncovering Coordinated Activity to Expose Information Operations on Twitter
+
+## 汇报日期：2026-12-14
+
+## 汇报人：Yihang Wu
+
+**发表会议：** The ACM Web Conference 2024 (WWW 2024)
+
+**作者：** Luca Luceri, Valeria Pantè, Keith Burghardt, Emilio Ferrara
+
+**机构：** University of Southern California (USC) & USC Information Sciences Institute
+
+**论文地址：** [https://doi.org/10.1145/3589334.3645529](https://doi.org/10.1145/3589334.3645529)
+
+**研究领域：** Coordinated Behavior Detection、Information Operations、Social Network Analysis、Network Centrality
+
+---
+
+## Motivation
+
+1. **研究对象与传统 Bot Detection 不同**：本文关注社交媒体上的 Information Operations（IO），即多个账号通过有组织的协同行为操纵信息传播、制造舆论声势。研究重点不是判断单个账号是否由程序控制，而是识别参与群体协同行动的账号（IO Drivers）。
+
+2. **传统协同检测方法存在局限**：现有研究通常根据两个账号之间的行为相似程度构建网络，并通过 Edge Filtering 删除低权重连接。但这种方法容易遗漏那些虽然单条连接较弱、却与大量其他账号存在关联的协同账号。
+
+3. **单一行为特征难以覆盖不同 IO 活动**：不同信息操纵行动可能采用不同策略，例如共同转发、传播相同 URL、使用相同 Hashtag 或发布相似文本。单独使用某一种行为特征，可能只能识别部分协同账号。
+
+4. **研究目标**：从用户相似性网络的整体拓扑结构出发，利用节点中心性和多行为网络融合提高 IO 账号识别能力，并进一步探索利用网络嵌入进行跨 Campaign 识别和未来参与者预测。
+
+## 主要内容
+
+### 一、整体框架
+
+本文提出了一套基于行为相似性网络的 IO 账号识别框架，主要分为两个阶段：
+
+1. **无监督协同检测（Node Pruning）**：从五种用户行为构建相似性网络，比较传统 Edge Filtering 与基于 Eigenvector Centrality 的 Node Pruning，并进一步融合多种行为网络。
+2. **监督式账号识别（Node2Vec + Random Forest）**：利用融合网络提取节点嵌入，将用户转换为低维向量，再通过 Random Forest 完成 IO 账号分类、全球范围识别和未来参与者预测。
+
+### 二、数据集
+
+1. **IO 数据来源**：Twitter Information Operations Archive，使用 Twitter 官方公开的信息操纵行动账号及其历史推文。
+2. **研究范围**：选择 China、Cuba、Egypt & UAE、Iran、Russia、Venezuela 六个国家或地区组，共计 16 个 Campaign。
+3. **IO 数据规模**：约 9,663 个 IO 账号、49.3M 条推文。
+4. **Control Group**：采用 Nwala et al. (2023) 的普通用户数据构建方法，根据 IO 账号使用过的 Hashtag 搜索相同时间段讨论相似话题的普通用户，最终包含约 158K 个普通用户和 12.9M 条推文。
+
+### 三、五种行为特征与相似性网络构建
+
+作者使用五种 Behavioral Traces 分别构建用户相似性网络：
+
+1. **Co-Retweet**：两个用户是否转发过相同的推文。
+2. **Co-URL**：两个用户是否分享过相同的 URL。
+3. **Hashtag Sequence**：两个用户是否使用过相同顺序的 Hashtag 组合。
+4. **Fast Retweet**：两个用户是否在较短时间内快速转发相同目标用户的内容。
+5. **Text Similarity**：两个用户发布的文本是否具有较高的语义相似度。
+
+网络构建方法：
+
+- 对 Co-Retweet、Co-URL、Hashtag Sequence 和 Fast Retweet，首先构建 User-Entity 二部图，利用 TF-IDF 对行为实体进行加权，再通过 Cosine Similarity 将二部图投影为用户相似性网络。
+- Text Similarity 使用 Sentence Transformer（stsb-xlm-r-multilingual）提取文本向量，通过余弦相似度建立用户之间的连接。
+
+最终得到五张不同的用户相似性网络，节点表示用户，边权重表示用户之间的行为相似程度。
+
+### 四、Node Pruning：基于节点中心性的协同检测
+
+传统方法 Edge Filtering 根据用户之间的边权重设置阈值，删除相似度较低的边。但作者认为，单独比较两两相似性可能忽略账号在整体网络中的结构重要性。
+
+因此提出 Node Pruning：
+
+1. 首先构建用户相似性网络。
+2. 计算每个节点的 Eigenvector Centrality（特征向量中心性）。
+3. 设置中心性阈值，删除低于阈值的节点。
+4. 保留中心性较高的节点作为潜在 IO Drivers。
+
+Eigenvector Centrality 不仅考虑节点连接的数量，还考虑邻居节点本身的重要性。作者认为 IO 账号通常具有更明显的群体协同关系，因此更可能出现在网络核心位置。
+
+作者进一步比较不同中心性指标，最终选择 Eigenvector Centrality。
+
+在保守阈值设置下，中心性阈值为 10^-2 时，实验 Precision 超过 99%，平均 AUC 仍超过 70%。
+
+### 五、Network Fusion：多行为网络融合
+
+作者发现五种行为网络识别出的用户群体存在明显差异，因此进一步提出 Fused Network。
+
+具体采用网络并集策略：只要两个用户在任意一张行为相似性网络中存在连接，就在融合网络中保留该连接。
+
+随后在融合网络上重新计算 Eigenvector Centrality，执行 Node Pruning。
+
+该设计不要求用户同时满足五种行为特征，而是将不同类型的协同行为统一到一张网络中，提高对不同 IO 策略的覆盖能力。
+
+### 六、Node2Vec + Random Forest：监督式检测
+
+在无监督方法的基础上，作者进一步利用已有的 IO 账号标签进行监督学习。
+
+1. 使用 Node2Vec 将融合网络中的每个用户转换为 128 维向量。
+2. 每个节点进行 16 次随机游走，每次长度为 16。
+3. 将节点嵌入输入 Random Forest 分类器。
+4. 使用 10-fold Cross Validation 评估模型表现。
+
+设计了三个任务：
+
+- **Task 1：IO Drivers Detection**：分别利用单一行为网络和融合网络识别 IO 账号。
+- **Task 2：Global Classification**：将多个国家的 IO 活动放入统一融合网络，识别不同 Campaign 中的 IO 账号。
+- **Task 3：Forecasting Future Engagement**：利用历史年份的账号行为，预测未来可能参与 IO 活动的用户。
+
+## 核心实验结论
+
+### 一、传统 Edge Filtering 效果有限
+
+**Table 2（第 8 页）** 比较了传统参数和优化参数下的 AUC：
+
+- Fast Retweet：0.53 → 0.62
+- Co-Retweet：0.55 → 0.69
+- Co-URL：0.61 → 0.72
+- Hashtag Sequence：0.59 → 0.68
+- Text Similarity：0.47 → 0.52
+
+即使优化参数，不同行为网络的检测能力仍然存在较大差异，说明单一行为特征难以稳定识别不同 IO 活动。
+
+### 二、Node Pruning 优于 Edge Filtering
+
+**Figure 2（第 7 页）**：展示 IO 账号和普通用户在 Co-Retweet 网络中的分布，并比较两类用户的边权重和 Eigenvector Centrality 分布。作者发现节点中心性具有更好的区分能力。
+
+**Figure 3（第 9 页）**：比较 Node Pruning 相对于 Edge Filtering 的性能提升。左侧为 Precision Improvement，右侧为 Recall Improvement。结果显示：
+
+- Precision 平均提高约 0.42。
+- Recall 基本保持不变。
+
+说明基于节点中心性的筛选能够减少普通用户被错误识别为 IO 账号的情况。
+
+**Figure 11（第 18 页，Appendix）**：进一步展示 Node Pruning 在 F1 和 AUC 上的提升，平均分别提高约 0.17 和 0.11。
+
+### 三、不同行为特征识别出的用户群体差异明显
+
+**Figure 4（第 10 页）**：使用 NMI 衡量五种行为网络所识别的用户群体之间的一致程度。
+
+结果显示，不同行为特征之间的 NMI 普遍较低，说明它们捕获的用户群体存在较大差异，而不是识别出同一批账号。
+
+**Table 3（第 10 页）**：展示五种行为网络分别能够捕获多少 IO 账号。例如：
+
+- 中国：Co-URL 捕获 77%，Fast Retweet 仅捕获 12%。
+- 古巴：Co-Retweet 捕获 94%，Co-URL 仅捕获 44%。
+- 俄罗斯：Co-URL 捕获 94%，Text Similarity 捕获 90%。
+
+融合网络在六个国家的 IO 账号覆盖率达到 84%–97%。
+
+### 四、融合网络提升无监督检测的稳定性
+
+**Figure 5（第 11 页）**：比较五种单独行为网络和 Fused Network 在六个国家的 ROC 曲线。
+
+融合网络取得：
+
+- 平均 AUC：0.83
+- 平均 F1：0.76
+
+融合并不意味着在每个国家都超过最好的单一行为网络，其主要优势在于提高不同 IO 活动之间的检测稳定性和泛化能力。
+
+### 五、Node2Vec + Random Forest 的监督分类效果
+
+**Figure 6（第 12 页）**：使用 t-SNE 将 128 维节点嵌入降至二维，展示 IO 账号与普通用户的分布情况，部分国家呈现明显的特征分离。
+
+**Figure 7（第 13 页）**：比较不同单一行为网络和融合网络的监督分类结果。融合网络平均达到：
+
+- AUC：0.94
+- F1：0.82
+- Precision：0.96
+
+**Figure 8（第 13 页）**：展示六个国家 IO 账号在全球融合网络中的嵌入分布，能够观察到不同国家及时间特征形成的聚集结构。
+
+Global Classification 结果：
+
+- Precision：0.95
+- Recall：0.70
+- F1：0.78
+- AUC：0.92
+
+### 六、未来 IO 参与者预测
+
+**Figure 9（第 14 页）**：使用不同年份之前的历史数据预测之后参与 IO 活动的用户。
+
+随着历史数据增加，模型整体预测效果逐渐提高，到 2017 年时 Precision 接近 1，F1 超过 0.70。
+
+**Figure 13（第 19 页，Appendix）**：通过消融实验比较五种行为网络的贡献。结果表明每种行为特征都对融合模型有正向贡献，其中 Co-Retweet 最重要，Fast Retweet 的边际贡献最小。
+
+## 局限与不足
+
+1. **中心性不等于恶意协同**：高 Eigenvector Centrality 只能说明账号在相似性网络中处于重要位置，不能证明其参与了信息操纵。普通新闻媒体、大 V 或因热门事件形成自然互动的用户，同样可能具有较高中心性。
+2. **Ground Truth 依赖平台归因**：IO 账号标签来自 Twitter 官方披露，但平台内部具体的调查和国家归因标准并不透明，研究者无法独立验证所有账号背后的实际控制主体。
+3. **国家选择存在偏差**：论文只选择六个国家或地区组，没有充分说明完整的国家筛选标准，也没有纳入美国等其他来源地。因此实验结果不能直接代表全球 IO 活动。
+4. **Global Classification 泛化能力有限**：多个国家的数据被放入统一网络进行分类，但没有通过严格的 Leave-One-Country-Out 实验验证模型对未知国家的迁移能力。
+5. **方法本身较为简单**：核心方法主要是 TF-IDF、Cosine Similarity、Eigenvector Centrality、Node2Vec 和 Random Forest。论文主要贡献在于检测思路的转变及大规模实证分析，而不是提出复杂的新网络学习模型。
+
+## Takeaways
+
+1. **从个体检测转向群体协同行为检测**：Bot Detection 关注单个账号是否自动化，而本文关注多个账号是否存在有组织的协同关系。两者不是同一个研究任务。
+2. **整体网络结构比局部相似性更值得关注**：传统 Edge Filtering 只关注两个账号之间的连接强度，而 Node Pruning 进一步考虑账号在整体相似性网络中的结构位置。
+3. **不同协同行为具有异质性**：共同转发、共同 URL、Hashtag 和文本相似性可能识别出不同的用户群体，因此融合多种行为视角比依赖单一指标更全面。
+4. **中心性不能直接
